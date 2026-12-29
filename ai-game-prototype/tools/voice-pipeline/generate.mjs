@@ -21,6 +21,7 @@ const valid = s => s.length >= 20 && s.length <= MAX_CHARS && /[.!?]$/.test(s) &
 
 // ---- 1. LLM ----
 const results = {};
+const llmDebug = {};
 try {
   const { getLlama, LlamaChatSession, resolveModelFile } = await import("node-llama-cpp");
   log("resolving LLM", MODEL_URI);
@@ -30,14 +31,15 @@ try {
   const context = await model.createContext({ contextSize: 1024 });
   for (const [id, beat] of Object.entries(beats)) {
     const session = new LlamaChatSession({ contextSequence: context.getSequence() });
-    let text = "";
+    let text = "", error = null;
     try {
       text = clean(await session.prompt(
         beat.prompt + " Reply with only the spoken line, no quotes, no stage directions.",
         { temperature: 0.8, topP: 0.9, maxTokens: 90 }
       ));
-    } catch (e) { log(id, "LLM error:", e.message); }
+    } catch (e) { error = String(e && e.message || e); log(id, "LLM error:", error); }
     session.dispose();
+    llmDebug[id] = { raw: text, error };
     if (valid(text)) results[id] = { text, source: "llm" };
     else results[id] = { text: beat.fallback, source: "fallback", rejected: text };
     log(id, results[id].source, "->", results[id].text);
@@ -46,6 +48,7 @@ try {
   model.dispose();
 } catch (e) {
   log("LLM stage failed, using fallbacks for all lines:", e.message);
+  llmDebug.stageError = String(e && e.stack || e);
   for (const [id, beat] of Object.entries(beats)) results[id] = { text: beat.fallback, source: "fallback" };
 }
 const llmMs = Date.now() - t0;
@@ -75,5 +78,6 @@ await writeFile(path.join(proto, "report", "voice-run.json"), JSON.stringify({
   generatedAt: new Date().toISOString(), llmMs, totalMs: Date.now() - t0, model: MODEL_URI,
   tts: "onnx-community/Kokoro-82M-v1.0-ONNX (q8)", voice, lines: dialogue,
   llmLines: Object.values(dialogue).filter(d => d.source === "llm").length,
+  llmDebug,
 }, null, 2) + "\n");
 log("done in", ((Date.now() - t0) / 1000).toFixed(0), "s");

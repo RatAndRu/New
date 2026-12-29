@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-29T22:41:18.480Z",
+  "passed": 19,
+  "total": 19,
+  "results": [
+    {
+      "name": "assets load (images, sfx, voice, music)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no failed asset requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "starts on title screen",
+      "ok": true,
+      "detail": "title"
+    },
+    {
+      "name": "Enter starts play mode",
+      "ok": true,
+      "detail": "play"
+    },
+    {
+      "name": "right arrow moves player right",
+      "ok": true,
+      "detail": "dx=138px"
+    },
+    {
+      "name": "A key moves player left",
+      "ok": true,
+      "detail": "dx=-92px"
+    },
+    {
+      "name": "jump leaves the ground",
+      "ok": true,
+      "detail": "dy=-61px"
+    },
+    {
+      "name": "player lands back on ground",
+      "ok": true,
+      "detail": "y=416"
+    },
+    {
+      "name": "NPC dialogue triggers near keeper",
+      "ok": true,
+      "detail": "Welcome, traveler. The lighthouse lamp h..."
+    },
+    {
+      "name": "walking into a coin collects it",
+      "ok": true,
+      "detail": "coins=1, score=10"
+    },
+    {
+      "name": "side contact with slime costs a life",
+      "ok": true,
+      "detail": "lives=2"
+    },
+    {
+      "name": "stomping a slime kills it (+50)",
+      "ok": true,
+      "detail": "alive=2, score=60"
+    },
+    {
+      "name": "collecting all coins lights the lighthouse",
+      "ok": true,
+      "detail": "coins=8/8"
+    },
+    {
+      "name": "reaching the lighthouse wins the game",
+      "ok": true,
+      "detail": "mode=won, score=556"
+    },
+    {
+      "name": "victory voice-over is queued",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "losing last life triggers game-over",
+      "ok": true,
+      "detail": "mode=dead"
+    },
+    {
+      "name": "Enter restarts after game-over",
+      "ok": true,
+      "detail": "mode=play, lives=3"
+    },
+    {
+      "name": "no uncaught errors / console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "frame loop is running",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

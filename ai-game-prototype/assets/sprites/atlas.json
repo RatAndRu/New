@@ -1,0 +1,27 @@
+{
+  "player_idle": {
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "frames": 1
+  },
+  "player_walk": {
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "frames": 4
+  },
+  "slime": {
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "frames": 2
+  },
+  "coin": {
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "frames": 4
+  },
+  "npc_keeper": {
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "frames": 2
+  }
+}

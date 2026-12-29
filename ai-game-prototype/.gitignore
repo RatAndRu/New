@@ -1,0 +1,11 @@
+# third-party clones and environments (large, reproducible)
+repos/
+venv/
+**/node_modules/
+tools/bin/
+# intermediate capture frames and scratch
+trailer/frames/
+trailer/shots/
+trailer/hf/
+*.log
+trailer/promo/.hyperframes/

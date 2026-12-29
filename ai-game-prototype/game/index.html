@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lighthouse Keeper — AI-generated prototype</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0f1e;color:#eee;font-family:system-ui,sans-serif;overflow:hidden}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  canvas{width:100vw;height:auto;max-height:100vh;image-rendering:pixelated;background:#000}
+  #hint{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:13px;opacity:.7}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c" width="960" height="540"></canvas></div>
+<div id="hint">Arrows / A D: move · Space / W / ↑: jump · Enter: start · R: restart</div>
+<script src="game.js"></script>
+</body>
+</html>

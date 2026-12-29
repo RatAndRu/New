@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      :root { --ground: #05070f; --ink: #ffe17a; --font-display: "DejaVu Sans", Arial, sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1920px; height: 1080px; font-family: var(--font-display); }
+      .layer { position: absolute; inset: 0; }
+      #bg { background: url(assets/background.png) center/cover; filter: brightness(.55); }
+      .center-title, .sub-title, .end-title, .end-sub { position: absolute; left: 0; right: 0; text-align: center; }
+      .center-title { top: 380px; color: var(--ink); font-size: 150px; font-weight: 800; letter-spacing: 0.02em; text-shadow: 0 6px 30px #000; }
+      .sub-title { top: 580px; color: #fff; font-size: 40px; opacity: .9; }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #000; object-fit: contain; }
+      .end-title { top: 380px; color: var(--ink); font-size: 96px; font-weight: 700; }
+      .end-sub { top: 520px; color: #fff; font-size: 34px; line-height: 1.4; padding: 0 280px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="19" data-width="1920" data-height="1080">
+      <div id="bg" class="layer clip" data-start="0" data-duration="19" data-track-index="0"></div>
+      <h1 id="t1" class="clip center-title" data-start="0" data-duration="4" data-track-index="1">LIGHTHOUSE KEEPER</h1>
+      <p id="t2" class="clip sub-title" data-start="0" data-duration="4" data-track-index="2">A prototype made from an empty screen</p>
+      <video id="vid" class="clip full" src="assets/trailer.mp4" data-start="4" data-duration="13" data-track-index="3" data-has-audio="true" playsinline></video>
+      <h2 id="e1" class="clip end-title" data-start="17" data-duration="2" data-track-index="4">Ready to play</h2>
+      <p id="e2" class="clip end-sub" data-start="17" data-duration="2" data-track-index="5">Art, sound, music, voice and gameplay: generated and tested with open-source AI tools.</p>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bg", { scale: 1.08 }, { scale: 1.0, duration: 19, ease: "none" }, 0);
+      tl.fromTo("#t1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.2);
+      tl.fromTo("#t2", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.9);
+      tl.to("#t1, #t2", { opacity: 0, duration: 0.5 }, 3.4);
+      tl.fromTo("#vid", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.0);
+      tl.to("#vid", { opacity: 0, duration: 0.5 }, 16.5);
+      tl.fromTo("#e1, #e2", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 16.8);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

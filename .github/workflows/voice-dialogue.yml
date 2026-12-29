@@ -1,0 +1,44 @@
+name: voice-dialogue
+
+# Generates NPC dialogue with a small LLM (CPU) and voices it with Kokoro-82M (CPU).
+# Runs on GitHub-hosted standard runners (no GPU). Output is uploaded as an artifact.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ai-game-prototype/tools/voice-pipeline/**"
+      - ".github/workflows/voice-dialogue.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ai-game-prototype/tools/voice-pipeline
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate dialogue and voice lines
+        run: node generate.mjs
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-dialogue
+          path: |
+            ai-game-prototype/assets/voice/*.wav
+            ai-game-prototype/game/dialogue.json
+            ai-game-prototype/report/voice-run.json
+          if-no-files-found: error
+          retention-days: 14

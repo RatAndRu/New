@@ -2,18 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Lighthouse Keeper — AI-generated prototype</title>
 <style>
-  html,body{margin:0;height:100%;background:#0b0f1e;color:#eee;font-family:system-ui,sans-serif;overflow:hidden}
+  html,body{margin:0;height:100%;background:#0b0f1e;color:#eee;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none}
   #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
   canvas{width:100vw;height:auto;max-height:100vh;image-rendering:pixelated;background:#000}
-  #hint{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:13px;opacity:.7}
+  #hint{position:fixed;bottom:6px;left:0;right:0;text-align:center;font-size:12px;opacity:.6;pointer-events:none}
+  #touch{position:fixed;left:0;right:0;bottom:24px;display:none;justify-content:space-between;padding:0 18px;pointer-events:none}
+  #touch .pad{display:flex;gap:14px;pointer-events:auto}
+  #touch button{width:84px;height:84px;border-radius:50%;border:2px solid rgba(255,225,122,.7);background:rgba(10,12,30,.55);color:#ffe17a;font:bold 26px monospace;pointer-events:auto}
+  #touch button:active{background:rgba(255,225,122,.35)}
 </style>
 </head>
 <body>
 <div id="wrap"><canvas id="c" width="960" height="540"></canvas></div>
-<div id="hint">Arrows / A D: move · Space / W / ↑: jump · Enter: start · R: restart</div>
+<div id="hint">Arrows / A D: move · Space / W / ↑: jump · P: pause · M: mute · Enter: start · R: restart</div>
+<div id="touch">
+  <div class="pad">
+    <button data-k="left" aria-label="left">◀</button>
+    <button data-k="right" aria-label="right">▶</button>
+  </div>
+  <div class="pad">
+    <button data-k="jump" aria-label="jump">⤒</button>
+  </div>
+</div>
+<script src="level.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

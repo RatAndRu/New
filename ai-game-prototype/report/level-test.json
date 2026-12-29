@@ -1,0 +1,81 @@
+{
+  "passed": 15,
+  "total": 15,
+  "results": [
+    {
+      "name": "start is on a solid surface",
+      "ok": true,
+      "detail": "col 2"
+    },
+    {
+      "name": "coin 1 at (7,10) reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "coin 2 at (8,10) reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "coin 3 at (12,8) reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "coin 4 at (13,8) reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "coin 5 at (25,8) reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "coin 6 at (38,10) reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "coin 7 at (45,8) reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "coin 8 at (50,10) reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "coins count equals coinsNeeded (8)",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "lighthouse base is reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "slime 1 patrols solid ground",
+      "ok": true,
+      "detail": "13–22"
+    },
+    {
+      "name": "slime 2 patrols solid ground",
+      "ok": true,
+      "detail": "40–48"
+    },
+    {
+      "name": "slime 3 patrols solid ground",
+      "ok": true,
+      "detail": "54–62"
+    },
+    {
+      "name": "checkpoint 1 is on reachable ground",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

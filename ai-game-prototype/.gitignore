@@ -9,3 +9,4 @@ trailer/shots/
 trailer/hf/
 *.log
 trailer/promo/.hyperframes/
+tools/voice-pipeline/models/

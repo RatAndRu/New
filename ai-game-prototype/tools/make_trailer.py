@@ -56,9 +56,11 @@ def mix_voice(path, t, gain=0.9):
     bed[i:j] += gain * v[: j - i]
 
 victory_start = next((fr["t"] for fr in frames if fr["tag"] == "victory"), total - 3)
-mix_voice(os.path.join(ROOT, "assets", "voice", "npc_01.wav"), cues["npc01"])
-mix_voice(os.path.join(ROOT, "assets", "voice", "npc_02.wav"), cues["npc02"])
-mix_voice(os.path.join(ROOT, "assets", "voice", "npc_03.wav"), victory_start + 0.3)
+# voice cues are the NPC line ids; victory line is npc_04
+mix_voice(os.path.join(ROOT, "assets", "voice", "npc_01.wav"), cues["npc_01"])
+if "npc_02" in cues:
+    mix_voice(os.path.join(ROOT, "assets", "voice", "npc_02.wav"), cues["npc_02"])
+mix_voice(os.path.join(ROOT, "assets", "voice", "npc_04.wav"), victory_start + 0.3)
 bed = np.clip(bed, -0.95, 0.95)
 audio_path = os.path.join(ROOT, "trailer", "_mix.wav")
 sf.write(audio_path, bed, SR, subtype="PCM_16")

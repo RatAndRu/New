@@ -1,42 +1,42 @@
 {
-  "date": "2026-12-29T22:41:18.480Z",
-  "passed": 19,
-  "total": 19,
+  "date": "2026-12-29T23:07:46.417Z",
+  "passed": 29,
+  "total": 29,
   "results": [
     {
-      "name": "assets load (images, sfx, voice, music)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "no failed asset requests",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "starts on title screen",
+      "name": "boots on title screen",
       "ok": true,
       "detail": "title"
     },
     {
-      "name": "Enter starts play mode",
+      "name": "dialogue.json loaded: every NPC line has text",
+      "ok": true,
+      "detail": "npc_01:llm npc_02:llm npc_03:llm npc_04:llm"
+    },
+    {
+      "name": "Enter starts the game",
       "ok": true,
       "detail": "play"
     },
     {
-      "name": "right arrow moves player right",
+      "name": "keeper greets the player on start",
       "ok": true,
-      "detail": "dx=138px"
+      "detail": "cur=npc_01"
     },
     {
-      "name": "A key moves player left",
+      "name": "right arrow moves right",
       "ok": true,
-      "detail": "dx=-92px"
+      "detail": "dx=115"
+    },
+    {
+      "name": "A key moves left",
+      "ok": true,
+      "detail": "dx=-81"
     },
     {
       "name": "jump leaves the ground",
       "ok": true,
-      "detail": "dy=-61px"
+      "detail": "dy=-54"
     },
     {
       "name": "player lands back on ground",
@@ -44,14 +44,24 @@
       "detail": "y=416"
     },
     {
-      "name": "NPC dialogue triggers near keeper",
+      "name": "physics: run+jump climbs onto platform 1 (rise 3 tiles)",
       "ok": true,
-      "detail": "Welcome, traveler. The lighthouse lamp h..."
+      "detail": "x=219 y=320 (top 320)"
     },
     {
-      "name": "walking into a coin collects it",
+      "name": "physics: running jump crosses the 3-tile pit",
       "ok": true,
-      "detail": "coins=1, score=10"
+      "detail": "x=1389 lives=3"
+    },
+    {
+      "name": "slime warning (npc_02) plays near the first slime",
+      "ok": true,
+      "detail": "npc_01,npc_02"
+    },
+    {
+      "name": "walking into a coin collects it (+10)",
+      "ok": true,
+      "detail": "coins=1 score=10"
     },
     {
       "name": "side contact with slime costs a life",
@@ -59,42 +69,82 @@
       "detail": "lives=2"
     },
     {
-      "name": "stomping a slime kills it (+50)",
+      "name": "first hurt triggers keeper's encouragement (npc_03)",
       "ok": true,
-      "detail": "alive=2, score=60"
+      "detail": "npc_01,npc_02,npc_03"
     },
     {
-      "name": "collecting all coins lights the lighthouse",
+      "name": "stomping a slime kills it (+50)",
       "ok": true,
-      "detail": "coins=8/8"
+      "detail": "alive=2 score=60"
+    },
+    {
+      "name": "falling into the pit costs a life and respawns at checkpoint",
+      "ok": true,
+      "detail": "lives=1 x=1152 cp=1152"
+    },
+    {
+      "name": "P pauses the game (time stops)",
+      "ok": true,
+      "detail": "mode=paused"
+    },
+    {
+      "name": "P resumes the game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M mutes all audio",
+      "ok": true,
+      "detail": "muted=true"
+    },
+    {
+      "name": "M again unmutes",
+      "ok": true,
+      "detail": "muted=false"
+    },
+    {
+      "name": "collecting the 8 coins lights the lamp",
+      "ok": true,
+      "detail": "coins=8 lit=true"
     },
     {
       "name": "reaching the lighthouse wins the game",
       "ok": true,
-      "detail": "mode=won, score=556"
+      "detail": "mode=won score=621"
     },
     {
-      "name": "victory voice-over is queued",
+      "name": "victory line queued/played (npc_04)",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "losing last life triggers game-over",
+      "name": "losing the last life triggers game over",
       "ok": true,
       "detail": "mode=dead"
     },
     {
-      "name": "Enter restarts after game-over",
+      "name": "Enter restarts with 3 lives",
       "ok": true,
-      "detail": "mode=play, lives=3"
+      "detail": "mode=play lives=3"
     },
     {
-      "name": "no uncaught errors / console errors",
+      "name": "touch controls present (left/right/jump)",
+      "ok": true,
+      "detail": "left,right,jump"
+    },
+    {
+      "name": "no failed/4xx asset requests",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "frame loop is running",
+      "name": "no uncaught errors or console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "render loop runs (frames advance)",
       "ok": true,
       "detail": ""
     }

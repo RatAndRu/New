@@ -29,8 +29,10 @@ try {
   const llama = await getLlama();
   const model = await llama.loadModel({ modelPath });
   const context = await model.createContext({ contextSize: 1024 });
+  // One sequence for the whole run (a context only has a few); a fresh chat session per line.
+  const sequence = context.getSequence();
   for (const [id, beat] of Object.entries(beats)) {
-    const session = new LlamaChatSession({ contextSequence: context.getSequence() });
+    const session = new LlamaChatSession({ contextSequence: sequence });
     let text = "", error = null;
     try {
       text = clean(await session.prompt(
@@ -38,7 +40,7 @@ try {
         { temperature: 0.8, topP: 0.9, maxTokens: 90 }
       ));
     } catch (e) { error = String(e && e.message || e); log(id, "LLM error:", error); }
-    session.dispose();
+    sequence.clearHistory?.();
     llmDebug[id] = { raw: text, error };
     if (valid(text)) results[id] = { text, source: "llm" };
     else results[id] = { text: beat.fallback, source: "fallback", rejected: text };

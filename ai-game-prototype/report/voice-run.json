@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-29T22:57:33.892Z",
+  "llmMs": 16046,
+  "totalMs": 35143,
+  "model": "hf:Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "tts": "onnx-community/Kokoro-82M-v1.0-ONNX (q8)",
+  "voice": "bm_george",
+  "lines": {
+    "npc_01": {
+      "text": "Welcome, traveler. The lighthouse lamp has gone dark. Gather the golden coins to restore its light.",
+      "source": "fallback",
+      "voice": "bm_george",
+      "sampleRate": 24000
+    },
+    "npc_02": {
+      "text": "Beware the green slimes. Jump on them to squash them, but do not touch their sides.",
+      "source": "fallback",
+      "voice": "bm_george",
+      "sampleRate": 24000
+    },
+    "npc_03": {
+      "text": "Careful now. Take a breath, and keep your eyes on the path ahead.",
+      "source": "fallback",
+      "voice": "bm_george",
+      "sampleRate": 24000
+    },
+    "npc_04": {
+      "text": "Well done! You restored the light. The sea is safe again. Thank you, traveler.",
+      "source": "fallback",
+      "voice": "bm_george",
+      "sampleRate": 24000
+    }
+  },
+  "llmLines": 0
+}

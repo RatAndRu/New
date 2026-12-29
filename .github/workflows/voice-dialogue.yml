@@ -1,7 +1,8 @@
 name: voice-dialogue
 
 # Generates NPC dialogue with a small LLM (CPU) and voices it with Kokoro-82M (CPU).
-# Runs on GitHub-hosted standard runners (no GPU). Output is uploaded as an artifact.
+# Runs on GitHub-hosted standard runners (no GPU). Results are committed back to the branch
+# (paths outside the trigger filter, so no loop) and also uploaded as an artifact.
 on:
   workflow_dispatch:
   push:
@@ -10,27 +11,45 @@ on:
       - ".github/workflows/voice-dialogue.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    defaults:
-      run:
-        working-directory: ai-game-prototype/tools/voice-pipeline
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Install dependencies
+        working-directory: ai-game-prototype/tools/voice-pipeline
         run: npm ci
 
       - name: Generate dialogue and voice lines
+        working-directory: ai-game-prototype/tools/voice-pipeline
         run: node generate.mjs
+
+      - name: Show results
+        run: |
+          cat ai-game-prototype/report/voice-run.json
+          ls -la ai-game-prototype/assets/voice
+
+      - name: Commit results back to branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai-game-prototype/assets/voice ai-game-prototype/game/dialogue.json ai-game-prototype/report/voice-run.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "Update NPC dialogue and voice lines [skip ci]"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

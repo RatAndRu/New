@@ -1,25 +1,25 @@
 {
   "npc_01": {
-    "text": "Welcome, traveler. The lighthouse lamp has gone dark. Gather the golden coins to restore its light.",
-    "source": "fallback",
+    "text": "The lamp is out, my friend. We need eight golden coins to relight it. Keep your eyes peeled for the treasure, but be careful.",
+    "source": "llm",
     "voice": "bm_george",
     "sampleRate": 24000
   },
   "npc_02": {
-    "text": "Beware the green slimes. Jump on them to squash them, but do not touch their sides.",
-    "source": "fallback",
+    "text": "Be careful, traveler. Green slimes can be squashed on their heads, but avoid walking into their sides.",
+    "source": "llm",
     "voice": "bm_george",
     "sampleRate": 24000
   },
   "npc_03": {
-    "text": "Careful now. Take a breath, and keep your eyes on the path ahead.",
-    "source": "fallback",
+    "text": "Keep walking, brave soul, and know that the sea is fair to those who wait patiently.",
+    "source": "llm",
     "voice": "bm_george",
     "sampleRate": 24000
   },
   "npc_04": {
-    "text": "Well done! You restored the light. The sea is safe again. Thank you, traveler.",
-    "source": "fallback",
+    "text": "Thank you! The sea is safe now!",
+    "source": "llm",
     "voice": "bm_george",
     "sampleRate": 24000
   }

@@ -1,42 +1,53 @@
 {
-  "generatedAt": "2026-12-29T22:58:48.291Z",
-  "llmMs": 12889,
-  "totalMs": 27771,
+  "generatedAt": "2026-12-29T23:01:12.466Z",
+  "llmMs": 30152,
+  "totalMs": 59244,
   "model": "hf:Qwen/Qwen2.5-1.5B-Instruct-GGUF/qwen2.5-1.5b-instruct-q4_k_m.gguf",
   "tts": "onnx-community/Kokoro-82M-v1.0-ONNX (q8)",
   "voice": "bm_george",
   "lines": {
     "npc_01": {
-      "text": "Welcome, traveler. The lighthouse lamp has gone dark. Gather the golden coins to restore its light.",
-      "source": "fallback",
+      "text": "The lamp is out, my friend. We need eight golden coins to relight it. Keep your eyes peeled for the treasure, but be careful.",
+      "source": "llm",
       "voice": "bm_george",
       "sampleRate": 24000
     },
     "npc_02": {
-      "text": "Beware the green slimes. Jump on them to squash them, but do not touch their sides.",
-      "source": "fallback",
+      "text": "Be careful, traveler. Green slimes can be squashed on their heads, but avoid walking into their sides.",
+      "source": "llm",
       "voice": "bm_george",
       "sampleRate": 24000
     },
     "npc_03": {
-      "text": "Careful now. Take a breath, and keep your eyes on the path ahead.",
-      "source": "fallback",
+      "text": "Keep walking, brave soul, and know that the sea is fair to those who wait patiently.",
+      "source": "llm",
       "voice": "bm_george",
       "sampleRate": 24000
     },
     "npc_04": {
-      "text": "Well done! You restored the light. The sea is safe again. Thank you, traveler.",
-      "source": "fallback",
+      "text": "Thank you! The sea is safe now!",
+      "source": "llm",
       "voice": "bm_george",
       "sampleRate": 24000
     }
   },
-  "llmLines": 0,
+  "llmLines": 4,
   "llmDebug": {
     "npc_01": {
-      "raw": "The lamp is out now, young one, collect those coins.",
+      "raw": "The lamp is out, my friend. We need eight golden coins to relight it. Keep your eyes peeled for the treasure, but be careful.",
       "error": null
     },
-    "stageError": "Error: No sequences left\n    at LlamaContext.getSequence (file:///home/runner/work/New/New/ai-game-prototype/tools/voice-pipeline/node_modules/node-llama-cpp/dist/evaluator/LlamaContext/LlamaContext.js:287:19)\n    at file:///home/runner/work/New/New/ai-game-prototype/tools/voice-pipeline/generate.mjs:33:69"
+    "npc_02": {
+      "raw": "Be careful, traveler. Green slimes can be squashed on their heads, but avoid walking into their sides.",
+      "error": null
+    },
+    "npc_03": {
+      "raw": "Keep walking, brave soul, and know that the sea is fair to those who wait patiently.",
+      "error": null
+    },
+    "npc_04": {
+      "raw": "Thank you! The sea is safe now!",
+      "error": null
+    }
   }
 }
